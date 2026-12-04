@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wardrobe Channel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#bfe9ff;--bg2:#e4f9a8;--panel:#fff;--ink:#35566b;--p1:#fdfeff;--p2:#cfe6f5;--edge:#6fb7e6;--acc:#1590d6;--good:#5cc84a;--dot:#9fc6e0;--tile:#eaf8ff;--top:#7cc8ff;--bot:#a9e4ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg1:#0e2a45;--bg2:#1c4a3a;--panel:#12263a;--ink:#d6ecff;--p1:#2a5877;--p2:#17354d;--edge:#3b86b8;--acc:#52c3ff;--dot:#3b6a8c;--tile:#1a3550;--top:#245d86;--bot:#1b4a6b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#0e2a45;--bg2:#1c4a3a;--panel:#12263a;--ink:#d6ecff;--p1:#2a5877;--p2:#17354d;--edge:#3b86b8;--acc:#52c3ff;--dot:#3b6a8c;--tile:#1a3550;--top:#245d86;--bot:#1b4a6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Fredoka,"Varela Round",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+.bub{position:fixed;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fffa,#7cd0ff55 60%,#7cd0ff22);border:1px solid #fff8;animation:fl linear infinite;z-index:0;pointer-events:none}
+@keyframes fl{to{transform:translateY(-125vh)}}
+.wii{position:relative;z-index:1;max-width:880px;margin:18px auto;background:var(--panel);border-radius:34px;border:5px solid var(--edge);box-shadow:0 10px 40px #1fa3e859;overflow:hidden}
+header{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:16px;background:linear-gradient(var(--top),var(--panel))}
+.pill{font:600 1rem Fredoka,system-ui,sans-serif;color:var(--ink);padding:10px 26px;border-radius:30px;border:2px solid var(--edge);background:linear-gradient(var(--p1),var(--p2));box-shadow:0 3px 0 var(--edge),inset 0 2px 4px #fff8;cursor:pointer}
+.pill:active{transform:translateY(2px)}
+.pill:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.body{display:grid;grid-template-columns:190px 1fr;padding:8px 18px 18px}
+.side{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 16px 10px 0;border-right:3px dotted var(--dot)}
+.av{position:relative;width:96px;height:106px}
+.av::before,.av::after{content:"";position:absolute;background:radial-gradient(circle at 35% 28%,#b8f0ff,#1a8cff 60%,#0057c8);border:2px solid #0a4fb5}
+.av::before{left:28px;top:0;width:40px;height:40px;border-radius:50%}
+.av::after{left:4px;top:46px;width:88px;height:60px;border-radius:44px 44px 14px 14px}
+.info{width:100%;text-align:center;padding:10px 8px;border-radius:14px;border:2px solid var(--top);background:linear-gradient(var(--p1),var(--p2));box-shadow:0 0 8px #7cc8ff88;letter-spacing:.04em;font-size:.95rem}
+.stage{padding:6px 0 6px 20px;min-height:400px}
+h2{margin:0 0 6px;color:var(--acc);font-size:1.5rem}
+p{margin:6px 0;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:480px}
+.tile{aspect-ratio:1;border-radius:18px;border:2px solid var(--edge);background:linear-gradient(var(--p1),var(--p2));box-shadow:0 4px 0 var(--edge);font:600 .9rem Fredoka,sans-serif;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:4px;overflow-wrap:anywhere;hyphens:auto}
+.tile .f{font-size:1.8rem;color:var(--acc)}
+.tile .c{display:none;text-align:center}
+.tile .c small{display:block;font-weight:400;opacity:.75;font-size:.72rem}
+.tile .em{font-size:2.1rem}
+.tile.up{background:var(--tile)}.tile.up .c{display:block}.tile.up .f{display:none}
+.tile.ok{background:#d6f7c9;border-color:var(--good);box-shadow:0 4px 0 var(--good);color:#1d4d12}
+.field{position:relative;height:270px;border-radius:20px;border:2px dashed var(--dot);overflow:hidden;background:linear-gradient(#bfe9ff44,#0000)}
+.fall{position:absolute;top:-50px;padding:14px 20px;border-radius:40px;font-weight:600;color:#14456b;background:radial-gradient(circle at 30% 25%,#fff,#a9e2ff 70%);border:2px solid #fff;box-shadow:inset 0 0 12px #fff,0 0 14px #62c4ff;white-space:nowrap}
+.ctl{display:flex;gap:10px;margin-top:12px}.ctl .pill{flex:1;padding:12px 4px}
+.fb{min-height:1.5em;font-weight:600}
+.hp{height:14px;border-radius:9px;background:var(--dot);overflow:hidden;max-width:480px}
+.hp i{display:block;height:100%;background:linear-gradient(#ff9a9a,#ff5a5a);transition:width .4s}
+.word{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.word span{width:1.1em;text-align:center;border-bottom:3px solid var(--acc);font-size:1.6rem;font-weight:600;min-height:1.5em}
+.kb{display:flex;flex-wrap:wrap;gap:6px;max-width:520px;margin-bottom:10px}
+.kb .pill{width:40px;padding:8px 0;text-align:center}
+.tiles{display:flex;justify-content:center;gap:14px;padding:16px 10px 20px;background:linear-gradient(var(--panel),var(--bot))}
+.ch{width:96px;height:88px;border-radius:18px;border:2px solid var(--edge);background:linear-gradient(var(--p1),var(--p2));box-shadow:0 4px 8px #0003;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:1.8rem;color:var(--ink)}
+.ch small{font:600 .72rem Fredoka,sans-serif}
+.ch.on{outline:4px solid var(--acc)}
+@media(max-width:640px){.body{grid-template-columns:1fr;padding:8px 12px 14px}.side{flex-direction:row;border-right:0;border-bottom:3px dotted var(--dot);padding:0 0 12px}.av{display:none}.info{flex:1}.stage{padding:12px 0}.pill{padding:10px 16px}.tile{font-size:.72rem}.tile .em{font-size:1.6rem}.ch{width:88px}}
+</style>
+</head>
+<body>
+<main class="wii">
+<header>
+<button class="pill" id="pHome">Wii menu</button>
+<button class="pill" id="pStart">Start</button>
+<button class="pill" id="pSet">🔊 Sound</button>
+</header>
+<section class="body">
+<aside class="side"><div class="av"></div><div class="info" id="iScore">Очки: 0</div><div class="info" id="iHint">Выбери канал</div></aside>
+<div class="stage" id="stage"></div>
+</section>
+<nav class="tiles">
+<button class="ch" data-v="mem">🃏<small>Memory</small></button>
+<button class="ch" data-v="bat">🇬🇧<small>Battle</small></button>
+<button class="ch" data-v="boss">🔤<small>Final boss</small></button>
+</nav>
+</main>
+<script>
+const $=s=>document.querySelector(s),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const W="shirt|👔|рубашка;T-shirt|👕|футболка;jeans|👖|джинсы;dress|👗|платье;coat|🧥|пальто;scarf|🧣|шарф;gloves|🧤|перчатки;hat|🎩|шляпа;baseball cap|🧢|бейсболка;bikini|👙|бикини;swimsuit|🩱|купальник;shorts|🩳|шорты;socks|🧦|носки;shoes|👞|туфли;boots|🥾|ботинки;sandals|👡|сандалии;trainers|👟|кроссовки;flip-flops|🩴|шлёпанцы;watch|⌚|часы;umbrella|☂️|зонт;glasses|👓|очки;sunglasses|🕶️|солнечные очки;backpack|🎒|рюкзак;handbag|👜|сумочка;briefcase|💼|портфель;ring|💍|кольцо;beads|📿|бусы".split(";").map(s=>{const[en,e,ru]=s.split("|");return{en,e,ru}});
+const B="trousers|br|US: pants;pants|am|UK: trousers;jumper|br|US: sweater;sweater|am|UK: jumper;trainers|br|US: sneakers;sneakers|am|UK: trainers;waistcoat|br|US: vest;wellingtons|br|US: rubber boots;rubber boots|am|UK: wellingtons;dungarees|br|US: overalls;overalls|am|UK: dungarees;knickers|br|US: panties;panties|am|UK: knickers;tights|br|US: pantyhose;pantyhose|am|UK: tights;flip-flops|br|US: thongs;thongs|am|UK: flip-flops;brooch|br|US: pin;dinner jacket|br|US: tuxedo;tuxedo|am|UK: dinner jacket;pyjamas|br|US: pajamas;pajamas|am|UK: pyjamas;handbag|br|US: purse;beanie|am|UK: woolly hat;shirt|both|;jeans|both|;scarf|both|;gloves|both|;socks|both|;shorts|both|;coat|both|;sandals|both|;hat|both|".split(";").map(s=>{const[w,a,n]=s.split("|");return{w,a,n}});
+const H="handkerchief|носовой платок|🤧;cardigan|кардиган|🧶;camisole|майка на бретельках|👚;dungarees|комбинезон|🧑‍🌾;barrette|заколка|💇;necklace|ожерелье|📿;briefcase|портфель|💼;sunglasses|солнечные очки|🕶️;waistcoat|жилет|🦺;earrings|серьги|👂;pyjamas|пижама|😴;tracksuit|спортивный костюм|🏃;tuxedo|смокинг|🤵;leggings|легинсы|🦵;slippers|тапочки|🥿;wellingtons|резиновые сапоги|🌧️;sweatshirt|свитшот|🏋️;stockings|чулки|🧦;mittens|варежки|🧤;kerchief|косынка|👩‍🌾".split(";").map(s=>{const[en,ru,e]=s.split("|");return{en,ru,e}});
+const LBL={br:"британский вариант 🇬🇧",am:"американский вариант 🇺🇸",both:"одинаково везде 🌍",none:"время вышло"};
+let score=0,sound=true,cur="home",timer=null,bound=null;
+const st=$("#stage");
+function say(t){if(!sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";speechSynthesis.speak(u)}catch(e){}}
+function addScore(n){score+=n;$("#iScore").textContent="Очки: "+score}
+function stop(){clearInterval(timer);timer=null;bound=null}
+function home(){st.innerHTML="<h2>Wardrobe Channel</h2><p>Учим английские названия одежды и аксессуаров. Выбери канал внизу:</p><p>🃏 <b>Memory</b>: найди пары «картинка и слово»</p><p>🇬🇧🇺🇸 <b>Battle</b>: британский или американский вариант?</p><p>🔤 <b>Final boss</b>: собери слово по буквам и победи босса</p><p>Слова озвучиваются: нажми на плитку или на ответ.</p>"}
+function mem(){
+ const ps=sh(W).slice(0,8),cards=sh(ps.flatMap(w=>[{w,t:0},{w,t:1}]));let open=[],moves=0,done=0,lock=false;
+ st.innerHTML='<h2>🃏 Memory</h2><p>Ходы: <b id="mv">0</b></p><div class="grid"></div><p class="fb" id="fb"></p>';
+ const g=st.querySelector(".grid");
+ cards.forEach(c=>{const b=document.createElement("button");b.className="tile";
+  b.innerHTML='<span class="f">?</span><span class="c">'+(c.t?c.w.en+"<small>"+c.w.ru+"</small>":'<span class="em">'+c.w.e+"</span>")+"</span>";
+  b.onclick=()=>{if(lock||b.classList.contains("up"))return;b.classList.add("up");say(c.w.en);open.push([b,c]);
+   if(open.length==2){moves++;$("#mv").textContent=moves;const[[b1,c1],[b2,c2]]=open;open=[];
+    if(c1.w===c2.w){b1.classList.add("ok");b2.classList.add("ok");addScore(10);if(++done==8)$("#fb").textContent="🎉 Все пары найдены за "+moves+" ходов! Жми Start, чтобы сыграть ещё."}
+    else{lock=true;setTimeout(()=>{b1.classList.remove("up");b2.classList.remove("up");lock=false},900)}}};
+  g.append(b)});
+}
+function bat(){
+ const q=sh(B).slice(0,10);let i=0,lives=3,c=null,y=0,busy=false,ok=0;
+ st.innerHTML='<h2>🇬🇧🇺🇸 Battle</h2><p>Слово падает: успей выбрать, чей это вариант. Клавиши: ← ↓ →</p><div class="field" id="fd"></div><div class="ctl"><button class="pill" data-a="br">🇬🇧 BrE</button><button class="pill" data-a="both">🌍 Both</button><button class="pill" data-a="am">🇺🇸 AmE</button></div><p class="fb" id="fb"></p><p id="lv"></p>';
+ const fd=$("#fd"),fb=$("#fb");
+ const hearts=()=>{$("#lv").textContent="💙".repeat(Math.max(lives,0))+"  слово "+Math.min(i+1,q.length)+"/"+q.length};
+ function end(){stop();fd.innerHTML='<div style="padding:90px 10px;text-align:center;font-size:1.3rem">'+(lives>0?"🎉":"🫧")+" Верно: "+ok+" из "+q.length+"<br><small>Жми Start, чтобы сыграть ещё</small></div>"}
+ function next(){if(i>=q.length||lives<=0){end();return}c=q[i];y=-50;fd.innerHTML="";const e=document.createElement("div");e.className="fall";e.textContent=c.w;e.style.left=(4+Math.random()*50)+"%";fd.append(e);c.el=e;busy=false;hearts()}
+ function ans(a){if(busy||!c)return;busy=true;const right=a===c.a,note=LBL[c.a]+(c.n?" ("+c.n+")":"");
+  if(right){ok++;addScore(5);fb.textContent="✅ "+c.w+": "+note}else{lives--;fb.textContent="❌ "+c.w+": "+note}
+  say(c.w);c.el.style.opacity=.3;i++;setTimeout(next,1200)}
+ timer=setInterval(()=>{if(busy||!c||!c.el)return;y+=2.2;c.el.style.top=y+"px";if(y>fd.clientHeight-56)ans("none")},40);
+ bound=k=>{const m={ArrowLeft:"br",ArrowDown:"both",ArrowRight:"am"}[k];if(m)ans(m)};
+ st.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>ans(b.dataset.a));
+ next();
+}
+function boss(){
+ const ws=sh(H).slice(0,5);let n=0,solved=0,w,got,lives;
+ const L=()=>w.en.toUpperCase().split(""),won=()=>L().every(c=>got.has(c)),lost=()=>lives<=0;
+ function round(){if(n>=5){fin();return}w=ws[n];got=new Set();lives=6;draw()}
+ function fin(){stop();st.innerHTML='<h2>🔤 Final boss</h2><div class="hp"><i style="width:'+(100-solved*20)+'%"></i></div><p style="font-size:1.3rem">'+(solved==5?"🏆 Босс побеждён!":"Босс выжил. Угадано "+solved+" из 5")+"</p><p>Жми Start, чтобы сразиться снова.</p>"}
+ function pick(k){if(got.has(k)||won()||lost())return;got.add(k);if(!w.en.toUpperCase().includes(k))lives--;if(won()){solved++;addScore(20);say(w.en)}draw()}
+ function draw(){const wn=won(),ls=lost();
+  st.innerHTML='<h2>🔤 Final boss</h2><div class="hp"><i style="width:'+(100-solved*20)+'%"></i></div><p>Слово '+(n+1)+"/5 · "+w.e+" <b>"+w.ru+'</b></p><div class="word">'+L().map(c=>"<span>"+(got.has(c)||ls?c:"")+"</span>").join("")+"</div><p>"+"💙".repeat(Math.max(lives,0))+'</p><div class="kb">'+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>'<button class="pill" '+(got.has(c)||wn||ls?"disabled":"")+' data-k="'+c+'">'+c+"</button>").join("")+'</div><p class="fb">'+(wn?"✅ Верно!":ls?"💥 Это было: "+w.en:"")+"</p>"+(wn||ls?'<button class="pill" id="nx">Дальше</button>':"");
+  st.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  const nx=$("#nx");if(nx)nx.onclick=()=>{n++;round()}}
+ bound=k=>{const c=k.toUpperCase();if(/^[A-Z]$/.test(c))pick(c);else if(k=="Enter"&&(won()||lost())){n++;round()}};
+ round();
+}
+const V={home,mem,bat,boss},HINT={home:"Выбери канал",mem:"Найди пары",bat:"Лови слова",boss:"Победи босса"};
+function go(v){stop();cur=v;document.querySelectorAll(".ch").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$("#iHint").textContent=HINT[v];V[v]()}
+document.querySelectorAll(".ch").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$("#pHome").onclick=()=>go("home");$("#pStart").onclick=()=>go(cur);
+$("#pSet").onclick=()=>{sound=!sound;$("#pSet").textContent=(sound?"🔊":"🔇")+" Sound"};
+document.addEventListener("keydown",e=>{if(bound&&!e.metaKey&&!e.ctrlKey){if(e.key.startsWith("Arrow"))e.preventDefault();bound(e.key)}});
+for(let i=0;i<9;i++){const d=document.createElement("div"),s=30+Math.random()*90;d.className="bub";d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+Math.random()*100+"%;bottom:-"+s+"px;animation-duration:"+(14+Math.random()*16)+"s;animation-delay:-"+Math.random()*20+"s";document.body.append(d)}
+go("home");
+</script>
+</body>
+</html>
